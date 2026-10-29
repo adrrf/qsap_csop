@@ -1,0 +1,5 @@
+constraints:
+shots['fake_torino'] >= 700
+sum(cost) <= 700
+objective:
+max(execution_time + waiting_time)

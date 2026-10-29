@@ -1,0 +1,72 @@
+{
+  "fake_torino": {
+    "base_time": 0.1,
+    "time_per_shot_per_depth": 0.05,
+    "waiting_time": 75,
+    "price_per_time": 0.9,
+    "error_per_depth": 0.015
+  },
+  "fake_kyiv": {
+    "base_time": 0.09,
+    "time_per_shot_per_depth": 0.06,
+    "waiting_time": 90,
+    "price_per_time": 0.5,
+    "error_per_depth": 0.02
+  },
+  "fake_sherbrooke": {
+    "base_time": 0.07,
+    "time_per_shot_per_depth": 0.1,
+    "waiting_time": 85,
+    "price_per_time": 0.2,
+    "error_per_depth": 0.016
+  },
+  "fake_fez": {
+    "base_time": 0.12,
+    "time_per_shot_per_depth": 0.1,
+    "waiting_time": 30,
+    "price_per_time": 0.6,
+    "error_per_depth": 0.018
+  },
+  "fake_marrakesh": {
+    "base_time": 0.04,
+    "time_per_shot_per_depth": 0.08,
+    "waiting_time": 85,
+    "price_per_time": 0.5,
+    "error_per_depth": 0.01
+  },
+  "synth_06": {
+    "base_time": 0.05,
+    "time_per_shot_per_depth": 0.075,
+    "waiting_time": 61,
+    "price_per_time": 0.8,
+    "error_per_depth": 0.011
+  },
+  "synth_07": {
+    "base_time": 0.06,
+    "time_per_shot_per_depth": 0.08,
+    "waiting_time": 63,
+    "price_per_time": 0.75,
+    "error_per_depth": 0.015
+  },
+  "synth_08": {
+    "base_time": 0.1,
+    "time_per_shot_per_depth": 0.088,
+    "waiting_time": 75,
+    "price_per_time": 0.61,
+    "error_per_depth": 0.012
+  },
+  "synth_09": {
+    "base_time": 0.09,
+    "time_per_shot_per_depth": 0.056,
+    "waiting_time": 79,
+    "price_per_time": 0.51,
+    "error_per_depth": 0.018
+  },
+  "synth_10": {
+    "base_time": 0.09,
+    "time_per_shot_per_depth": 0.084,
+    "waiting_time": 43,
+    "price_per_time": 0.38,
+    "error_per_depth": 0.02
+  }
+}

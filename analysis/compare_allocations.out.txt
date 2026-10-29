@@ -1,0 +1,33 @@
+=== ours vs qb-NL
+  b=1   scenario1: n=21  shots moved % mean= 14.6 median= 19.9 min=  0.1 max= 21.7  same offerings used=6/21
+  b=1   scenario2: n=21  shots moved % mean=  4.6 median=  4.1 min=  1.4 max=  8.9  same offerings used=0/21
+  b=1   scenario3: n=21  shots moved % mean=  0.4 median=  0.4 min=  0.2 max=  0.9  same offerings used=21/21
+  b=8   scenario1: n=21  shots moved % mean=  0.8 median=  0.6 min=  0.0 max=  3.0  same offerings used=21/21
+  b=8   scenario2: n=21  shots moved % mean=  4.4 median=  3.7 min=  1.5 max=  8.6  same offerings used=0/21
+  b=8   scenario3: n=21  shots moved % mean=  0.4 median=  0.4 min=  0.1 max=  0.9  same offerings used=21/21
+  b=32  scenario1: n=21  shots moved % mean=  1.2 median=  1.3 min=  0.2 max=  2.1  same offerings used=21/21
+  b=32  scenario2: n=21  shots moved % mean=  4.8 median=  4.5 min=  1.6 max=  9.2  same offerings used=0/21
+  b=32  scenario3: n=21  shots moved % mean=  0.7 median=  0.7 min=  0.5 max=  1.0  same offerings used=21/21
+
+=== ours vs qb-L
+  b=1   scenario1: n=15  shots moved % mean= 30.2 median= 30.5 min= 29.2 max= 30.6  same offerings used=0/15
+  b=1   scenario2: n=21  shots moved % mean= 56.8 median= 31.5 min= 31.5 max= 98.5  same offerings used=0/21
+  b=1   scenario3: n=18  shots moved % mean= 18.3 median=  8.5 min=  8.5 max= 57.1  same offerings used=12/18
+  b=8   scenario1: n=15  shots moved % mean= 33.9 median= 34.4 min= 32.2 max= 34.4  same offerings used=15/15
+  b=8   scenario2: n=21  shots moved % mean= 56.5 median= 31.1 min= 31.1 max= 98.5  same offerings used=3/21
+  b=8   scenario3: n=18  shots moved % mean= 18.3 median=  8.5 min=  8.5 max= 57.0  same offerings used=12/18
+  b=32  scenario1: n=15  shots moved % mean= 32.7 median= 33.0 min= 31.4 max= 33.0  same offerings used=15/15
+  b=32  scenario2: n=21  shots moved % mean= 56.9 median= 31.5 min= 31.5 max= 98.5  same offerings used=0/21
+  b=32  scenario3: n=18  shots moved % mean= 18.3 median=  8.7 min=  8.7 max= 57.0  same offerings used=12/18
+
+=== mean share of shots per offering (%)
+  scenario   method        torino        kyiv  sherbrooke         fez   marrakesh
+  scenario1  b=1             39.0        20.3        14.5         3.0        23.2
+  scenario1  b=8             32.9        15.2        15.5        16.9        19.4
+  scenario1  qb-NL           33.1        15.4        15.7        16.3        19.5
+  scenario2  b=1             13.0         0.2         0.0        84.3         2.5
+  scenario2  b=8             13.0         0.5         0.0        84.0         2.5
+  scenario2  qb-NL           13.7         1.3         0.8        81.0         3.2
+  scenario3  b=1             29.0        21.8        13.5        18.7        16.9
+  scenario3  b=8             29.1        21.8        13.6        18.7        16.9
+  scenario3  qb-NL           29.1        21.8        13.4        18.6        17.0

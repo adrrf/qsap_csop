@@ -1,0 +1,8 @@
+{
+  "constraints": [
+    "max(execution_time + waiting_time) <= 1700",
+    "min(fidelity) >= 0.85",
+    "sum(cost) <= 750"
+  ],
+  "objective": "-sum(cost)"
+}

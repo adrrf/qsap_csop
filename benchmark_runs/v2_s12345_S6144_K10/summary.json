@@ -1,0 +1,375 @@
+{
+  "started": "2026-10-07 23:02:45",
+  "finished": "2026-10-08 07:23:18",
+  "total_runs": 1050,
+  "model": "v2",
+  "profiles": "synthetic_k10",
+  "num_offerings": 10,
+  "threads": 1,
+  "by_scenario_and_step": {
+    "scenario1/step1": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0409,
+      "max_wall_time_s": 60.0469
+    },
+    "scenario1/step2": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0358,
+      "max_wall_time_s": 60.0402
+    },
+    "scenario1/step4": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0313,
+      "max_wall_time_s": 60.0343
+    },
+    "scenario1/step8": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0305,
+      "max_wall_time_s": 60.0341
+    },
+    "scenario1/step16": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 18,
+        "OPTIMAL": 3
+      },
+      "avg_wall_time_s": 55.0772,
+      "max_wall_time_s": 60.0349
+    },
+    "scenario1/step32": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 18,
+        "OPTIMAL": 3
+      },
+      "avg_wall_time_s": 51.9444,
+      "max_wall_time_s": 60.0315
+    },
+    "scenario1/step64": {
+      "counts": {
+        "OPTIMAL": 6,
+        "FEASIBLE (not proven optimal)": 15
+      },
+      "avg_wall_time_s": 45.0459,
+      "max_wall_time_s": 60.0308
+    },
+    "scenario1/step128": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 2.1123,
+      "max_wall_time_s": 2.929
+    },
+    "scenario1/step256": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1599,
+      "max_wall_time_s": 0.1823
+    },
+    "scenario1/step512": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1137,
+      "max_wall_time_s": 0.1198
+    },
+    "scenario2/step1": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0431,
+      "max_wall_time_s": 60.0479
+    },
+    "scenario2/step2": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0372,
+      "max_wall_time_s": 60.0406
+    },
+    "scenario2/step4": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0317,
+      "max_wall_time_s": 60.0355
+    },
+    "scenario2/step8": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.03,
+      "max_wall_time_s": 60.0366
+    },
+    "scenario2/step16": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0308,
+      "max_wall_time_s": 60.0322
+    },
+    "scenario2/step32": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0292,
+      "max_wall_time_s": 60.0315
+    },
+    "scenario2/step64": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0282,
+      "max_wall_time_s": 60.032
+    },
+    "scenario2/step128": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0276,
+      "max_wall_time_s": 60.0288
+    },
+    "scenario2/step256": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 3.0666,
+      "max_wall_time_s": 8.0153
+    },
+    "scenario2/step512": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1535,
+      "max_wall_time_s": 0.1963
+    },
+    "scenario3/step1": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.6466,
+      "max_wall_time_s": 60.0393
+    },
+    "scenario3/step2": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.3773,
+      "max_wall_time_s": 60.039
+    },
+    "scenario3/step4": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.2792,
+      "max_wall_time_s": 60.0352
+    },
+    "scenario3/step8": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.2528,
+      "max_wall_time_s": 60.0288
+    },
+    "scenario3/step16": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.2419,
+      "max_wall_time_s": 60.0324
+    },
+    "scenario3/step32": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.8612,
+      "max_wall_time_s": 60.0327
+    },
+    "scenario3/step64": {
+      "counts": {
+        "OPTIMAL": 18,
+        "FEASIBLE (not proven optimal)": 3
+      },
+      "avg_wall_time_s": 9.2934,
+      "max_wall_time_s": 60.028
+    },
+    "scenario3/step128": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.2846,
+      "max_wall_time_s": 1.2068
+    },
+    "scenario3/step256": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.11,
+      "max_wall_time_s": 0.1366
+    },
+    "scenario3/step512": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.104,
+      "max_wall_time_s": 0.1187
+    },
+    "scenario4/step1": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.3787,
+      "max_wall_time_s": 60.0465
+    },
+    "scenario4/step2": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 6,
+        "OPTIMAL": 15
+      },
+      "avg_wall_time_s": 17.3045,
+      "max_wall_time_s": 60.0413
+    },
+    "scenario4/step4": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 3,
+        "OPTIMAL": 18
+      },
+      "avg_wall_time_s": 16.7026,
+      "max_wall_time_s": 60.0359
+    },
+    "scenario4/step8": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 7.3401,
+      "max_wall_time_s": 46.1077
+    },
+    "scenario4/step16": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.7242,
+      "max_wall_time_s": 3.9047
+    },
+    "scenario4/step32": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1705,
+      "max_wall_time_s": 0.4735
+    },
+    "scenario4/step64": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1122,
+      "max_wall_time_s": 0.1454
+    },
+    "scenario4/step128": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1046,
+      "max_wall_time_s": 0.1097
+    },
+    "scenario4/step256": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1032,
+      "max_wall_time_s": 0.1057
+    },
+    "scenario4/step512": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1026,
+      "max_wall_time_s": 0.105
+    },
+    "scenario5/step1": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0422,
+      "max_wall_time_s": 60.0459
+    },
+    "scenario5/step2": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0354,
+      "max_wall_time_s": 60.0383
+    },
+    "scenario5/step4": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0314,
+      "max_wall_time_s": 60.0397
+    },
+    "scenario5/step8": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0293,
+      "max_wall_time_s": 60.0309
+    },
+    "scenario5/step16": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 21
+      },
+      "avg_wall_time_s": 60.0289,
+      "max_wall_time_s": 60.0314
+    },
+    "scenario5/step32": {
+      "counts": {
+        "FEASIBLE (not proven optimal)": 18,
+        "OPTIMAL": 3
+      },
+      "avg_wall_time_s": 53.0655,
+      "max_wall_time_s": 60.0284
+    },
+    "scenario5/step64": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 23.5676,
+      "max_wall_time_s": 50.4877
+    },
+    "scenario5/step128": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.4777,
+      "max_wall_time_s": 0.8508
+    },
+    "scenario5/step256": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1176,
+      "max_wall_time_s": 0.1391
+    },
+    "scenario5/step512": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1044,
+      "max_wall_time_s": 0.1183
+    }
+  }
+}

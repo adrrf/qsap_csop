@@ -1,0 +1,6 @@
+constraints:
+sum(cost) <= 0.1 * total_shots
+max(execution_time
++ waiting_time) <= 0.3 * total_shots + 200
+objective:
+-min(fidelity)

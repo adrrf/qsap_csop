@@ -1,0 +1,147 @@
+{
+  "total_runs": 420,
+  "model": "v2",
+  "threads": 1,
+  "by_scenario_and_step": {
+    "scenario4/step1": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1441,
+      "max_wall_time_s": 0.1634
+    },
+    "scenario4/step2": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1207,
+      "max_wall_time_s": 0.1384
+    },
+    "scenario4/step4": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1099,
+      "max_wall_time_s": 0.1147
+    },
+    "scenario4/step8": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.105,
+      "max_wall_time_s": 0.1095
+    },
+    "scenario4/step16": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1035,
+      "max_wall_time_s": 0.1193
+    },
+    "scenario4/step32": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1016,
+      "max_wall_time_s": 0.1054
+    },
+    "scenario4/step64": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.102,
+      "max_wall_time_s": 0.1257
+    },
+    "scenario4/step128": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1015,
+      "max_wall_time_s": 0.1297
+    },
+    "scenario4/step256": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1014,
+      "max_wall_time_s": 0.1056
+    },
+    "scenario4/step512": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.101,
+      "max_wall_time_s": 0.109
+    },
+    "scenario5/step1": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 9.6667,
+      "max_wall_time_s": 44.3623
+    },
+    "scenario5/step2": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 1.0447,
+      "max_wall_time_s": 3.4986
+    },
+    "scenario5/step4": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.2301,
+      "max_wall_time_s": 0.4386
+    },
+    "scenario5/step8": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1241,
+      "max_wall_time_s": 0.1517
+    },
+    "scenario5/step16": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1067,
+      "max_wall_time_s": 0.1111
+    },
+    "scenario5/step32": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1026,
+      "max_wall_time_s": 0.1172
+    },
+    "scenario5/step64": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1004,
+      "max_wall_time_s": 0.1033
+    },
+    "scenario5/step128": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1008,
+      "max_wall_time_s": 0.115
+    },
+    "scenario5/step256": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1008,
+      "max_wall_time_s": 0.1033
+    },
+    "scenario5/step512": {
+      "counts": {
+        "OPTIMAL": 21
+      },
+      "avg_wall_time_s": 0.1012,
+      "max_wall_time_s": 0.1074
+    }
+  }
+}

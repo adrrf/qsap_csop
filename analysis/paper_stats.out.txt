@@ -1,0 +1,302 @@
+==============================================================================
+PART A  head-to-head, S=4096, K=5 (fake_profiles), scenarios 1-3, 21 circuits = 63 instances
+==============================================================================
+
+A0. Same-model check: |our float re-evaluation - qb's own 'evaluation'| per qb solution
+  qb-linear     n=54  max abs diff=0.000e+00  max rel diff=0.000e+00
+  qb-nonlinear  n=63  max abs diff=1.137e-13  max rel diff=2.079e-16
+  qb-linear own 'score' vs 'evaluation': n=54, n differing (>1e-6)=54, max diff=524.205
+  v2 recorded (fixed-point) qos_objective vs float re-evaluation: n=630, max rel diff=4.637e-06
+  our solutions that are infeasible under the float re-evaluation: 0 []
+
+  instances with >=1 truly-feasible solution from any source: 63/63
+
+A1. Per source over the 63 instances (time = wall_time_s for ours, solver_exec_time for qb)
+  source           sol feas infeas proven %proven timeout  gap% mean/median/max (feasible only)   time s mean/median/max
+  v2-STEP1          63   63      0     27    42.9      36  0.751/0.000/3.451                      35.993/60.032/60.037
+  v2-STEP2          63   63      0     27    42.9      36  0.063/0.046/0.322                      34.588/60.029/60.035
+  v2-STEP4          63   63      0     27    42.9      36  0.062/0.059/0.175                      34.385/60.028/60.030
+  v2-STEP8          63   63      0     63   100.0       0  0.110/0.020/0.413                      3.808/5.744/9.151
+  v2-STEP16         63   63      0     63   100.0       0  0.236/0.136/0.608                      0.481/0.591/1.182
+  v2-STEP32         63   63      0     63   100.0       0  0.597/0.383/1.741                      0.152/0.150/0.256
+  v2-STEP64         63   63      0     63   100.0       0  0.886/0.684/2.084                      0.108/0.108/0.121
+  v2-STEP128        63   63      0     63   100.0       0  2.375/1.416/6.454                      0.103/0.102/0.122
+  v2-STEP256        63   63      0     63   100.0       0  3.377/2.880/7.219                      0.101/0.101/0.112
+  v2-STEP512        63   63      0     63   100.0       0  9.104/7.071/24.362                     0.100/0.100/0.112
+  qb-linear         54   36     18      -       -       -  43.691/18.358/314.421                  0.039/0.022/0.124
+  qb-nonlinear      63   63      0      -       -       -  0.464/0.399/1.031                      20.025/21.550/25.885
+
+A2. Per scenario, selected sources: feasible count, %proven, mean gap%, mean/median/max time
+  scenario1
+    v2-STEP1         feas=21/21 %proven= 28.6  mean gap=  2.236%  time 47.643/60.032/60.033
+    v2-STEP8         feas=21/21 %proven=100.0  mean gap=  0.053%  time 4.095/5.744/5.918
+    v2-STEP32        feas=21/21 %proven=100.0  mean gap=  0.360%  time 0.138/0.150/0.166
+    qb-linear        feas=15/21 %proven=    -  mean gap= 16.424%  time 0.019/0.021/0.022
+    qb-nonlinear     feas=21/21 %proven=    -  mean gap=  0.267%  time 21.242/23.565/24.887
+  scenario2
+    v2-STEP1         feas=21/21 %proven=  0.0  mean gap=  0.016%  time 60.033/60.032/60.037
+    v2-STEP8         feas=21/21 %proven=100.0  mean gap=  0.009%  time 7.222/6.919/9.151
+    v2-STEP32        feas=21/21 %proven=100.0  mean gap=  0.035%  time 0.215/0.210/0.256
+    qb-linear        feas= 3/21 %proven=    -  mean gap= 20.718%  time 0.079/0.077/0.124
+    qb-nonlinear     feas=21/21 %proven=    -  mean gap=  0.495%  time 22.586/22.462/25.885
+  scenario3
+    v2-STEP1         feas=21/21 %proven=100.0  mean gap=  0.000%  time 0.303/0.301/0.320
+    v2-STEP8         feas=21/21 %proven=100.0  mean gap=  0.268%  time 0.109/0.109/0.116
+    v2-STEP32        feas=21/21 %proven=100.0  mean gap=  1.396%  time 0.104/0.104/0.105
+    qb-linear        feas=18/21 %proven=    -  mean gap= 70.242%  time 0.017/0.017/0.023
+    qb-nonlinear     feas=21/21 %proven=    -  mean gap=  0.631%  time 16.248/15.957/19.121
+
+A3. Pairwise: ours vs each qb baseline, per instance (minimisation; diff% = (ours-qb)/|qb|*100,
+    negative = ours better). 'equal' = |diff| <= 1e-6 relative. Counts only truly-feasible solutions.
+  v2-STEP1         vs qb-nonlinear  both=63 better=48 equal= 0 worse=15 only_ours= 0 only_qb= 0 neither= 0  diff% mean=0.285 median=-0.397 max=3.382 min=-1.021
+  v2-STEP1         vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-20.522 median=-15.511 max=-11.210 min=-75.870
+  v2-STEP2         vs qb-nonlinear  both=63 better=59 equal= 0 worse= 4 only_ours= 0 only_qb= 0 neither= 0  diff% mean=-0.401 median=-0.376 max=0.207 min=-0.975
+  v2-STEP2         vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-21.558 median=-15.471 max=-13.570 min=-75.841
+  v2-STEP4         vs qb-nonlinear  both=63 better=61 equal= 0 worse= 2 only_ours= 0 only_qb= 0 neither= 0  diff% mean=-0.402 median=-0.359 max=0.058 min=-0.923
+  v2-STEP4         vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-21.569 median=-15.423 max=-13.848 min=-75.839
+  v2-STEP8         vs qb-nonlinear  both=63 better=59 equal= 1 worse= 3 only_ours= 0 only_qb= 0 neither= 0  diff% mean=-0.354 median=-0.317 max=0.082 min=-0.894
+  v2-STEP8         vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-21.558 median=-15.345 max=-13.791 min=-75.776
+  v2-STEP16        vs qb-nonlinear  both=63 better=49 equal= 1 worse=13 only_ours= 0 only_qb= 0 neither= 0  diff% mean=-0.229 median=-0.222 max=0.463 min=-0.894
+  v2-STEP16        vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-21.391 median=-14.997 max=-13.763 min=-75.761
+  v2-STEP32        vs qb-nonlinear  both=63 better=28 equal= 0 worse=35 only_ours= 0 only_qb= 0 neither= 0  diff% mean=0.130 median=0.105 max=1.337 min=-0.874
+  v2-STEP32        vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-21.000 median=-14.378 max=-13.581 min=-75.450
+  v2-STEP64        vs qb-nonlinear  both=63 better=22 equal= 0 worse=41 only_ours= 0 only_qb= 0 neither= 0  diff% mean=0.418 median=0.423 max=1.756 min=-0.872
+  v2-STEP64        vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-20.712 median=-13.903 max=-13.347 min=-75.384
+  v2-STEP128       vs qb-nonlinear  both=63 better=21 equal= 0 worse=42 only_ours= 0 only_qb= 0 neither= 0  diff% mean=1.899 median=1.186 max=6.016 min=-0.847
+  v2-STEP128       vs qb-linear     both=36 better=36 equal= 0 worse= 0 only_ours=27 only_qb= 0 neither= 0  diff% mean=-19.323 median=-12.956 max=-11.511 min=-74.345
+
+A4. Instances with no truly-feasible solution from qb-linear (status / feasibility of returned dispatch):
+  scenario1: no_solution_found=6  solution_found-but-violates-constraints=0 []
+  scenario2: no_solution_found=0  solution_found-but-violates-constraints=18 ['dj_10', 'dj_6', 'dj_8', 'qaoa_10', 'qaoa_6', 'qaoa_8', 'qft_10', 'qft_6', 'qft_8', 'realamprandom_10', 'realamprandom_6', 'realamprandom_8', 'twolocalrandom_10', 'twolocalrandom_6', 'twolocalrandom_8', 'vqe_10', 'vqe_6', 'vqe_8']
+  scenario3: no_solution_found=3  solution_found-but-violates-constraints=0 []
+  v2-STEP1 statuses per scenario:
+    scenario1: {'OPTIMAL': 6, 'FEASIBLE (not proven optimal)': 15}
+    scenario2: {'FEASIBLE (not proven optimal)': 21}
+    scenario3: {'OPTIMAL': 21}
+
+==============================================================================
+PART B  scaling, model v2, Gecode, 1 thread, 60 s limit
+==============================================================================
+  runs used (30): v2_s123_S10240_K5, v2_s123_S1024_K5, v2_s123_S2048_K5, v2_s123_S3072_K5, v2_s123_S4096_K5, v2_s123_S5120_K5, v2_s123_S6144_K5, v2_s123_S7168_K5, v2_s123_S8192_K5, v2_s123_S9216_K5, v2_s45_S10240_K5, v2_s45_S1024_K5, v2_s45_S2048_K5, v2_s45_S3072_K5, v2_s45_S4096_K5, v2_s45_S5120_K5, v2_s45_S6144_K5, v2_s45_S7168_K5, v2_s45_S8192_K5, v2_s45_S9216_K5, v2_s12345_S10240_K10, v2_s12345_S1024_K10, v2_s12345_S2048_K10, v2_s12345_S3072_K10, v2_s12345_S4096_K10, v2_s12345_S5120_K10, v2_s12345_S6144_K10, v2_s12345_S7168_K10, v2_s12345_S8192_K10, v2_s12345_S9216_K10
+  K=5: 10500 solver runs, 1050 (S,circuit,scenario) instances, statuses {'FEASIBLE (not proven optimal)': 1225, 'INFEASIBLE': 258, 'OPTIMAL': 9002, 'UNKNOWN (no solution within time limit)': 15}
+  K=10: 10500 solver runs, 1050 (S,circuit,scenario) instances, statuses {'FEASIBLE (not proven optimal)': 3955, 'INFEASIBLE': 120, 'OPTIMAL': 6308, 'UNKNOWN (no solution within time limit)': 117}
+
+B1. Block size (STEP) trade-off, pooled over S=1024..10240 and scenarios 1-5
+  K=5
+    STEP=1    n= 1050 %proven=  56.0 %no-sol(unproven)=  0.6 gap% mean=  4.500 max=  57.644 time s mean= 28.57 median= 21.18 max= 60.05
+    STEP=2    n= 1050 %proven=  66.7 %no-sol(unproven)=  0.6 gap% mean=  0.596 max=  24.579 time s mean= 23.39 median=  2.56 max= 60.05
+    STEP=4    n= 1050 %proven=  73.2 %no-sol(unproven)=  0.3 gap% mean=  0.127 max=   8.809 time s mean= 17.44 median=  0.42 max= 60.06
+    STEP=8    n= 1050 %proven=  86.9 %no-sol(unproven)=  0.0 gap% mean=  0.155 max=   6.652 time s mean= 10.61 median=  0.17 max= 60.04
+    STEP=16   n= 1050 %proven=  99.1 %no-sol(unproven)=  0.0 gap% mean=  0.173 max=   1.308 time s mean=  3.01 median=  0.12 max= 60.03
+    STEP=32   n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.314 max=   2.377 time s mean=  0.40 median=  0.11 max= 17.08
+    STEP=64   n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.674 max=   4.420 time s mean=  0.13 median=  0.10 max=  1.42
+    STEP=128  n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  1.609 max=   9.844 time s mean=  0.11 median=  0.10 max=  0.22
+    STEP=256  n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  3.175 max=  20.623 time s mean=  0.10 median=  0.10 max=  0.14
+    STEP=512  n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  6.529 max=  34.307 time s mean=  0.10 median=  0.10 max=  0.14
+  K=10
+    STEP=1    n= 1050 %proven=  35.1 %no-sol(unproven)=  2.3 gap% mean= 14.983 max=  56.236 time s mean= 38.90 median= 60.04 max= 60.09
+    STEP=2    n= 1050 %proven=  36.3 %no-sol(unproven)=  2.0 gap% mean= 14.187 max=  56.236 time s mean= 37.76 median= 60.03 max= 60.07
+    STEP=4    n= 1050 %proven=  39.4 %no-sol(unproven)=  2.0 gap% mean= 13.311 max=  49.935 time s mean= 36.24 median= 60.03 max= 60.06
+    STEP=8    n= 1050 %proven=  43.1 %no-sol(unproven)=  1.7 gap% mean= 11.637 max=  49.935 time s mean= 33.91 median= 59.38 max= 60.05
+    STEP=16   n= 1050 %proven=  48.9 %no-sol(unproven)=  1.4 gap% mean=  9.845 max=  50.166 time s mean= 31.10 median= 45.38 max= 60.38
+    STEP=32   n= 1050 %proven=  54.6 %no-sol(unproven)=  1.1 gap% mean=  8.055 max=  49.884 time s mean= 28.37 median=  9.90 max= 60.04
+    STEP=64   n= 1050 %proven=  68.2 %no-sol(unproven)=  0.6 gap% mean=  3.972 max=  49.412 time s mean= 21.49 median=  0.32 max= 60.06
+    STEP=128  n= 1050 %proven=  87.1 %no-sol(unproven)=  0.0 gap% mean=  1.662 max=  13.406 time s mean= 10.19 median=  0.12 max= 60.04
+    STEP=256  n= 1050 %proven=  99.4 %no-sol(unproven)=  0.0 gap% mean=  3.124 max=  18.744 time s mean=  1.82 median=  0.11 max= 60.03
+    STEP=512  n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  7.304 max=  34.093 time s mean=  0.14 median=  0.10 max=  2.40
+
+B2. Growth with S at fixed STEP (pooled over scenarios 1-5, 21 circuits)
+  K=5 STEP=1
+    S=1024   N=1024   |C|=4.626e+10  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.000 max=   0.000 time s mean=  7.10 median=  0.13 max= 41.09
+    S=2048   N=2048   |C|=7.366e+11  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.000 max=   0.000 time s mean= 17.03 median=  3.62 max= 60.03
+    S=3072   N=3072   |C|=3.723e+12  n=  105 %proven=  62.9 %no-sol(unproven)=  0.0 gap% mean=  0.026 max=   0.247 time s mean= 24.85 median= 11.12 max= 60.03
+    S=4096   N=4096   |C|=1.176e+13  n=  105 %proven=  60.0 %no-sol(unproven)=  0.0 gap% mean=  0.888 max=  15.301 time s mean= 28.88 median= 26.86 max= 60.04
+    S=5120   N=5120   |C|=2.869e+13  n=  105 %proven=  54.3 %no-sol(unproven)=  0.0 gap% mean=  1.292 max=  15.882 time s mean= 33.77 median= 54.31 max= 60.05
+    S=6144   N=6144   |C|=5.947e+13  n=  105 %proven=  42.9 %no-sol(unproven)=  0.0 gap% mean=  1.836 max=  22.855 time s mean= 35.00 median= 60.03 max= 60.04
+    S=7168   N=7168   |C|=1.102e+14  n=  105 %proven=  40.0 %no-sol(unproven)=  0.0 gap% mean= 10.297 max=  57.563 time s mean= 36.55 median= 60.04 max= 60.05
+    S=8192   N=8192   |C|=1.879e+14  n=  105 %proven=  40.0 %no-sol(unproven)=  0.0 gap% mean= 10.561 max=  57.597 time s mean= 36.22 median= 60.04 max= 60.05
+    S=9216   N=9216   |C|=3.009e+14  n=  105 %proven=  40.0 %no-sol(unproven)=  2.9 gap% mean= 10.832 max=  57.622 time s mean= 33.53 median= 46.81 max= 60.05
+    S=10240  N=10240  |C|=4.586e+14  n=  105 %proven=  40.0 %no-sol(unproven)=  2.9 gap% mean= 10.873 max=  57.644 time s mean= 32.72 median= 46.62 max= 60.05
+  K=5 STEP=8
+    S=1024   N=128    |C|=1.208e+07  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.203 max=   0.481 time s mean=  0.12 median=  0.10 max=  0.19
+    S=2048   N=256    |C|=1.860e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.134 max=   0.421 time s mean=  0.26 median=  0.12 max=  0.89
+    S=3072   N=384    |C|=9.298e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.109 max=   0.427 time s mean=  0.78 median=  0.16 max=  2.80
+    S=4096   N=512    |C|=2.920e+09  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.084 max=   0.413 time s mean=  2.39 median=  0.24 max=  9.15
+    S=5120   N=640    |C|=7.100e+09  n=  105 %proven=  97.1 %no-sol(unproven)=  0.0 gap% mean=  0.067 max=   0.342 time s mean=  7.21 median=  0.35 max= 60.03
+    S=6144   N=768    |C|=1.469e+10  n=  105 %proven=  94.3 %no-sol(unproven)=  0.0 gap% mean=  0.048 max=   0.266 time s mean= 13.50 median=  0.51 max= 60.03
+    S=7168   N=896    |C|=2.716e+10  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.059 max=   0.275 time s mean= 19.49 median=  0.58 max= 60.03
+    S=8192   N=1024   |C|=4.626e+10  n=  105 %proven=  65.7 %no-sol(unproven)=  0.0 gap% mean=  0.204 max=   3.684 time s mean= 22.26 median=  0.84 max= 60.03
+    S=9216   N=1152   |C|=7.402e+10  n=  105 %proven=  68.6 %no-sol(unproven)=  0.0 gap% mean=  0.259 max=   5.283 time s mean= 21.94 median=  1.20 max= 60.03
+    S=10240  N=1280   |C|=1.127e+11  n=  105 %proven=  62.9 %no-sol(unproven)=  0.0 gap% mean=  0.412 max=   6.652 time s mean= 18.17 median=  1.28 max= 60.04
+  K=5 STEP=32
+    S=1024   N=32     |C|=5.890e+04  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.623 max=   2.377 time s mean=  0.10 median=  0.10 max=  0.12
+    S=2048   N=64     |C|=8.144e+05  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.372 max=   0.971 time s mean=  0.10 median=  0.10 max=  0.12
+    S=3072   N=96     |C|=3.921e+06  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.440 max=   1.564 time s mean=  0.11 median=  0.10 max=  0.15
+    S=4096   N=128    |C|=1.208e+07  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.425 max=   1.741 time s mean=  0.13 median=  0.11 max=  0.26
+    S=5120   N=160    |C|=2.905e+07  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.319 max=   1.337 time s mean=  0.19 median=  0.11 max=  1.45
+    S=6144   N=192    |C|=5.963e+07  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.184 max=   0.656 time s mean=  0.40 median=  0.11 max=  4.48
+    S=7168   N=224    |C|=1.097e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.226 max=   1.395 time s mean=  0.58 median=  0.12 max=  8.42
+    S=8192   N=256    |C|=1.860e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.232 max=   0.864 time s mean=  0.62 median=  0.13 max=  7.38
+    S=9216   N=288    |C|=2.967e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.160 max=   0.686 time s mean=  0.66 median=  0.14 max=  4.30
+    S=10240  N=320    |C|=4.507e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.125 max=   0.518 time s mean=  1.12 median=  0.14 max= 17.08
+  K=5 STEP=128
+    S=1024   N=8      |C|=4.950e+02  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  3.548 max=   9.844 time s mean=  0.10 median=  0.10 max=  0.12
+    S=2048   N=16     |C|=4.845e+03  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  2.716 max=   7.155 time s mean=  0.10 median=  0.10 max=  0.13
+    S=3072   N=24     |C|=2.048e+04  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  1.800 max=   7.684 time s mean=  0.10 median=  0.10 max=  0.13
+    S=4096   N=32     |C|=5.890e+04  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  1.906 max=   6.454 time s mean=  0.10 median=  0.10 max=  0.12
+    S=5120   N=40     |C|=1.358e+05  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  1.295 max=   5.262 time s mean=  0.10 median=  0.10 max=  0.13
+    S=6144   N=48     |C|=2.707e+05  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  1.180 max=   4.316 time s mean=  0.11 median=  0.10 max=  0.13
+    S=7168   N=56     |C|=4.876e+05  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.898 max=   3.423 time s mean=  0.11 median=  0.10 max=  0.15
+    S=8192   N=64     |C|=8.144e+05  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.747 max=   2.093 time s mean=  0.11 median=  0.10 max=  0.15
+    S=9216   N=72     |C|=1.283e+06  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.932 max=   4.010 time s mean=  0.11 median=  0.11 max=  0.15
+    S=10240  N=80     |C|=1.930e+06  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.880 max=   3.192 time s mean=  0.11 median=  0.10 max=  0.22
+  K=10 STEP=1
+    S=1024   N=1024   |C|=3.564e+21  n=  105 %proven=  62.9 %no-sol(unproven)=  0.0 gap% mean=  9.727 max=  48.955 time s mean= 22.43 median=  0.14 max= 60.03
+    S=2048   N=2048   |C|=1.785e+24  n=  105 %proven=  42.9 %no-sol(unproven)=  0.0 gap% mean= 12.896 max=  49.356 time s mean= 34.02 median= 60.03 max= 60.05
+    S=3072   N=3072   |C|=6.814e+25  n=  105 %proven=  37.1 %no-sol(unproven)=  0.0 gap% mean= 13.772 max=  49.935 time s mean= 38.62 median= 60.04 max= 60.04
+    S=4096   N=4096   |C|=9.042e+26  n=  105 %proven=  34.3 %no-sol(unproven)=  0.0 gap% mean= 14.111 max=  48.832 time s mean= 39.57 median= 60.04 max= 60.05
+    S=5120   N=5120   |C|=6.722e+27  n=  105 %proven=  31.4 %no-sol(unproven)=  0.0 gap% mean= 15.437 max=  49.170 time s mean= 38.96 median= 60.04 max= 60.04
+    S=6144   N=6144   |C|=3.463e+28  n=  105 %proven=  28.6 %no-sol(unproven)=  0.0 gap% mean= 16.405 max=  49.475 time s mean= 43.03 median= 60.04 max= 60.05
+    S=7168   N=7168   |C|=1.385e+29  n=  105 %proven=  28.6 %no-sol(unproven)=  2.9 gap% mean= 17.473 max=  56.236 time s mean= 42.92 median= 60.05 max= 60.06
+    S=8192   N=8192   |C|=4.604e+29  n=  105 %proven=  28.6 %no-sol(unproven)=  5.7 gap% mean= 16.511 max=  55.777 time s mean= 43.10 median= 60.05 max= 60.06
+    S=9216   N=9216   |C|=1.328e+30  n=  105 %proven=  25.7 %no-sol(unproven)=  8.6 gap% mean= 17.899 max=  48.728 time s mean= 44.82 median= 60.05 max= 60.07
+    S=10240  N=10240  |C|=3.426e+30  n=  105 %proven=  31.4 %no-sol(unproven)=  5.7 gap% mean= 16.101 max=  48.944 time s mean= 41.55 median= 60.05 max= 60.09
+  K=10 STEP=8
+    S=1024   N=128    |C|=3.582e+13  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.297 max=   0.987 time s mean= 14.31 median=  0.10 max= 60.03
+    S=2048   N=256    |C|=1.548e+16  n=  105 %proven=  62.9 %no-sol(unproven)=  0.0 gap% mean=  8.082 max=  49.356 time s mean= 22.68 median=  1.74 max= 60.03
+    S=3072   N=384    |C|=5.619e+17  n=  105 %proven=  42.9 %no-sol(unproven)=  0.0 gap% mean= 11.164 max=  49.935 time s mean= 33.96 median= 60.03 max= 60.04
+    S=4096   N=512    |C|=7.271e+18  n=  105 %proven=  40.0 %no-sol(unproven)=  0.0 gap% mean= 10.968 max=  48.832 time s mean= 36.17 median= 60.03 max= 60.04
+    S=5120   N=640    |C|=5.324e+19  n=  105 %proven=  37.1 %no-sol(unproven)=  0.0 gap% mean= 12.598 max=  49.253 time s mean= 36.37 median= 60.03 max= 60.05
+    S=6144   N=768    |C|=2.715e+20  n=  105 %proven=  34.3 %no-sol(unproven)=  0.0 gap% mean= 13.501 max=  49.547 time s mean= 40.94 median= 60.03 max= 60.04
+    S=7168   N=896    |C|=1.078e+21  n=  105 %proven=  34.3 %no-sol(unproven)=  2.9 gap% mean= 14.367 max=  49.762 time s mean= 39.99 median= 60.03 max= 60.03
+    S=8192   N=1024   |C|=3.564e+21  n=  105 %proven=  37.1 %no-sol(unproven)=  2.9 gap% mean= 15.002 max=  48.522 time s mean= 38.08 median= 50.36 max= 60.04
+    S=9216   N=1152   |C|=1.024e+22  n=  105 %proven=  31.4 %no-sol(unproven)=  5.7 gap% mean= 16.530 max=  48.781 time s mean= 41.26 median= 60.03 max= 60.04
+    S=10240  N=1280   |C|=2.632e+22  n=  105 %proven=  31.4 %no-sol(unproven)=  5.7 gap% mean= 14.822 max=  48.993 time s mean= 35.38 median= 47.15 max= 60.04
+  K=10 STEP=32
+    S=1024   N=32     |C|=3.503e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.506 max=   2.400 time s mean=  2.11 median=  0.10 max= 11.18
+    S=2048   N=64     |C|=9.708e+10  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.245 max=   1.577 time s mean= 12.41 median=  0.13 max= 60.03
+    S=3072   N=96     |C|=3.005e+12  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.197 max=   0.907 time s mean= 16.37 median=  1.57 max= 60.03
+    S=4096   N=128    |C|=3.582e+13  n=  105 %proven=  51.4 %no-sol(unproven)=  0.0 gap% mean=  7.894 max=  49.018 time s mean= 31.08 median= 54.22 max= 60.03
+    S=5120   N=160    |C|=2.495e+14  n=  105 %proven=  45.7 %no-sol(unproven)=  0.0 gap% mean= 10.013 max=  49.410 time s mean= 34.06 median= 60.03 max= 60.03
+    S=6144   N=192    |C|=1.231e+15  n=  105 %proven=  40.0 %no-sol(unproven)=  0.0 gap% mean= 11.686 max=  49.684 time s mean= 36.61 median= 60.03 max= 60.03
+    S=7168   N=224    |C|=4.770e+15  n=  105 %proven=  40.0 %no-sol(unproven)=  0.0 gap% mean= 13.227 max=  49.884 time s mean= 37.16 median= 60.03 max= 60.04
+    S=8192   N=256    |C|=1.548e+16  n=  105 %proven=  37.1 %no-sol(unproven)=  0.0 gap% mean= 12.515 max=  49.156 time s mean= 36.57 median= 60.03 max= 60.04
+    S=9216   N=288    |C|=4.384e+16  n=  105 %proven=  37.1 %no-sol(unproven)=  5.7 gap% mean= 12.799 max=  48.881 time s mean= 37.82 median= 60.03 max= 60.03
+    S=10240  N=320    |C|=1.114e+17  n=  105 %proven=  34.3 %no-sol(unproven)=  5.7 gap% mean= 12.536 max=  49.085 time s mean= 39.52 median= 60.03 max= 60.03
+  K=10 STEP=128
+    S=1024   N=8      |C|=2.431e+04  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  4.317 max=  13.406 time s mean=  0.10 median=  0.10 max=  0.14
+    S=2048   N=16     |C|=2.043e+06  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  2.684 max=   7.155 time s mean=  0.14 median=  0.10 max=  0.48
+    S=3072   N=24     |C|=3.857e+07  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  2.180 max=   7.155 time s mean=  0.46 median=  0.11 max=  1.89
+    S=4096   N=32     |C|=3.503e+08  n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  1.634 max=   7.155 time s mean=  2.48 median=  0.15 max= 18.32
+    S=5120   N=40     |C|=2.054e+09  n=  105 %proven=  94.3 %no-sol(unproven)=  0.0 gap% mean=  1.499 max=   9.169 time s mean=  9.83 median=  0.24 max= 60.03
+    S=6144   N=48     |C|=8.996e+09  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.891 max=   5.170 time s mean= 12.60 median=  0.47 max= 60.03
+    S=7168   N=56     |C|=3.197e+10  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.935 max=   5.708 time s mean= 13.89 median=  0.98 max= 60.03
+    S=8192   N=64     |C|=9.708e+10  n=  105 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.619 max=   6.335 time s mean= 17.42 median=  2.00 max= 60.03
+    S=9216   N=72     |C|=2.609e+11  n=  105 %proven=  68.6 %no-sol(unproven)=  0.0 gap% mean=  0.673 max=   4.463 time s mean= 22.39 median=  3.93 max= 60.04
+    S=10240  N=80     |C|=6.356e+11  n=  105 %proven=  68.6 %no-sol(unproven)=  0.0 gap% mean=  1.057 max=   3.755 time s mean= 22.59 median=  7.42 max= 60.03
+
+B3. By search-space size |C| = C(S/STEP + K - 1, K - 1), binned by floor(log10|C|)
+  K=5
+    1e1   n=  315 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean= 10.630 max=  34.307 time s mean=  0.10 median=  0.10 max=  0.13
+    1e2   n=  420 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  5.617 max=  24.362 time s mean=  0.10 median=  0.10 max=  0.12
+    1e3   n=  945 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  3.742 max=  23.730 time s mean=  0.10 median=  0.10 max=  0.14
+    1e4   n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  1.882 max=  16.207 time s mean=  0.10 median=  0.10 max=  0.14
+    1e5   n=  945 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.891 max=   5.262 time s mean=  0.10 median=  0.10 max=  0.15
+    1e6   n=  630 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.668 max=   4.010 time s mean=  0.12 median=  0.10 max=  0.72
+    1e7   n=  945 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.302 max=   1.741 time s mean=  0.19 median=  0.11 max=  4.48
+    1e8   n= 1050 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  0.149 max=   1.395 time s mean=  0.94 median=  0.12 max= 58.55
+    1e9   n=  840 %proven=  98.6 %no-sol(unproven)=  0.0 gap% mean=  0.067 max=   0.535 time s mean=  4.56 median=  0.21 max= 60.03
+    1e10  n=  840 %proven=  84.3 %no-sol(unproven)=  0.0 gap% mean=  0.077 max=   5.283 time s mean= 15.35 median=  0.52 max= 60.03
+    1e11  n=  840 %proven=  64.6 %no-sol(unproven)=  0.0 gap% mean=  0.112 max=   6.652 time s mean= 22.20 median=  2.38 max= 60.04
+    1e12  n=  630 %proven=  61.3 %no-sol(unproven)=  0.5 gap% mean=  0.256 max=   8.809 time s mean= 25.54 median= 11.21 max= 60.06
+    1e13  n=  630 %proven=  51.9 %no-sol(unproven)=  1.0 gap% mean=  1.562 max=  24.579 time s mean= 32.35 median= 46.63 max= 60.05
+    1e14  n=  420 %proven=  40.0 %no-sol(unproven)=  1.4 gap% mean= 10.635 max=  57.644 time s mean= 34.75 median= 60.03 max= 60.05
+  K=10
+    1e1   n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean= 13.769 max=  34.093 time s mean=  0.10 median=  0.10 max=  0.12
+    1e2   n=  210 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  8.322 max=  34.093 time s mean=  0.10 median=  0.10 max=  0.13
+    1e3   n=  105 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  9.182 max=  34.093 time s mean=  0.10 median=  0.10 max=  0.12
+    1e4   n=  420 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  5.936 max=  34.093 time s mean=  0.10 median=  0.10 max=  0.14
+    1e5   n=  315 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  5.075 max=  27.515 time s mean=  0.12 median=  0.10 max=  0.25
+    1e6   n=  525 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  3.054 max=  22.316 time s mean=  0.15 median=  0.10 max=  1.17
+    1e7   n=  420 %proven= 100.0 %no-sol(unproven)=  0.0 gap% mean=  3.071 max=  14.065 time s mean=  0.44 median=  0.11 max=  8.02
+    1e8   n=  630 %proven=  99.5 %no-sol(unproven)=  0.0 gap% mean=  1.414 max=  10.128 time s mean=  2.56 median=  0.13 max= 60.03
+    1e9   n=  420 %proven=  87.9 %no-sol(unproven)=  0.0 gap% mean=  1.079 max=   9.169 time s mean= 10.70 median=  0.25 max= 60.03
+    1e10  n=  525 %proven=  80.0 %no-sol(unproven)=  0.0 gap% mean=  0.427 max=   6.335 time s mean= 13.76 median=  0.24 max= 60.03
+    1e11  n=  315 %proven=  72.4 %no-sol(unproven)=  0.0 gap% mean=  0.804 max=   4.463 time s mean= 20.94 median=  4.17 max= 60.04
+    1e12  n=  210 %proven=  71.4 %no-sol(unproven)=  0.0 gap% mean=  0.577 max=   4.339 time s mean= 21.99 median=  2.19 max= 60.03
+    1e13  n=  630 %proven=  58.4 %no-sol(unproven)=  0.5 gap% mean=  5.709 max=  49.236 time s mean= 28.50 median= 14.73 max= 60.06
+    1e14  n=  210 %proven=  42.9 %no-sol(unproven)=  1.4 gap% mean= 10.453 max=  49.412 time s mean= 35.28 median= 60.03 max= 60.03
+    1e15  n=  315 %proven=  47.6 %no-sol(unproven)=  0.0 gap% mean= 10.950 max=  50.166 time s mean= 34.19 median= 60.03 max= 60.04
+    1e16  n=  525 %proven=  49.1 %no-sol(unproven)=  1.1 gap% mean= 10.434 max=  49.356 time s mean= 30.67 median= 57.03 max= 60.06
+    1e17  n=  420 %proven=  38.6 %no-sol(unproven)=  1.4 gap% mean= 12.373 max=  49.935 time s mean= 33.49 median= 60.03 max= 60.38
+    1e18  n=  525 %proven=  47.4 %no-sol(unproven)=  0.6 gap% mean= 11.071 max=  49.884 time s mean= 32.15 median= 60.03 max= 60.04
+    1e19  n=  315 %proven=  35.2 %no-sol(unproven)=  3.8 gap% mean= 13.431 max=  49.253 time s mean= 38.63 median= 60.03 max= 60.05
+    1e20  n=  210 %proven=  37.1 %no-sol(unproven)=  0.0 gap% mean= 12.671 max=  49.935 time s mean= 37.64 median= 60.03 max= 60.05
+    1e21  n=  525 %proven=  44.0 %no-sol(unproven)=  1.1 gap% mean= 12.441 max=  49.762 time s mean= 34.26 median= 60.03 max= 60.04
+    1e22  n=  315 %proven=  32.4 %no-sol(unproven)=  3.8 gap% mean= 15.205 max=  49.170 time s mean= 38.84 median= 60.03 max= 60.04
+    1e23  n=  315 %proven=  34.3 %no-sol(unproven)=  1.0 gap% mean= 14.888 max=  49.935 time s mean= 40.64 median= 60.03 max= 60.06
+    1e24  n=  420 %proven=  35.7 %no-sol(unproven)=  2.9 gap% mean= 14.461 max=  49.356 time s mean= 37.76 median= 60.03 max= 60.05
+    1e25  n=  420 %proven=  32.1 %no-sol(unproven)=  1.4 gap% mean= 14.492 max=  49.935 time s mean= 40.33 median= 60.03 max= 60.06
+    1e26  n=  315 %proven=  30.5 %no-sol(unproven)=  2.9 gap% mean= 15.572 max=  56.236 time s mean= 39.36 median= 56.75 max= 60.05
+    1e27  n=  315 %proven=  30.5 %no-sol(unproven)=  3.8 gap% mean= 16.336 max=  49.170 time s mean= 40.96 median= 60.04 max= 60.07
+    1e28  n=  105 %proven=  28.6 %no-sol(unproven)=  0.0 gap% mean= 16.405 max=  49.475 time s mean= 43.03 median= 60.04 max= 60.05
+    1e29  n=  210 %proven=  28.6 %no-sol(unproven)=  4.3 gap% mean= 16.999 max=  56.236 time s mean= 43.01 median= 60.05 max= 60.06
+    1e30  n=  210 %proven=  28.6 %no-sol(unproven)=  7.1 gap% mean= 17.000 max=  48.944 time s mean= 43.18 median= 60.05 max= 60.09
+
+B4. %proven per scenario and STEP (pooled over S)
+  K=5       1      2      4      8     16     32     64    128    256    512
+    scenario1   38.6   42.9   50.0   71.4  100.0  100.0  100.0  100.0  100.0  100.0
+    scenario2   10.0   20.0   31.4   65.7   95.7  100.0  100.0  100.0  100.0  100.0
+    scenario3   90.0   90.0   91.9   98.6  100.0  100.0  100.0  100.0  100.0  100.0
+    scenario4  100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0
+    scenario5   41.4   80.5   92.9   98.6  100.0  100.0  100.0  100.0  100.0  100.0
+  K=10       1      2      4      8     16     32     64    128    256    512
+    scenario1   12.9   15.7   22.9   25.7   40.0   42.9   64.3   85.7  100.0  100.0
+    scenario2    0.0    0.0    0.0    0.0    0.0   10.0   20.0   50.0   97.1  100.0
+    scenario3   81.4   81.4   81.4   81.4   81.4   84.3   85.7  100.0  100.0  100.0
+    scenario4   80.0   82.9   91.4   97.1  100.0  100.0  100.0  100.0  100.0  100.0
+    scenario5    1.4    1.4    1.4   11.4   22.9   35.7   71.0  100.0  100.0  100.0
+
+B5. Largest N (= S/STEP) at which 100% of runs were proven, per K and S (pooled over scenarios)
+  K=5: S=1024:N=1024  S=2048:N=1024  S=3072:N=768  S=4096:N=512  S=5120:N=320  S=6144:N=384  S=7168:N=224  S=8192:N=256  S=9216:N=576  S=10240:N=320
+  K=10: S=1024:N=32  S=2048:N=32  S=3072:N=24  S=4096:N=32  S=5120:N=20  S=6144:N=24  S=7168:N=28  S=8192:N=32  S=9216:N=18  S=10240:N=20
+
+==============================================================================
+PART D  diagnostics
+==============================================================================
+D1. qb-linear dispatches that violate a scenario constraint (float re-evaluation): which constraint
+  scenario2: 18 dispatches violate Constraint(left=Aggregate(op='min', expr=Variable(name='fidelity')), comparator='>=', righ
+
+D2. v2 (S=4096) vs qb-nonlinear per scenario: better/equal/worse, diff% median
+  STEP=1   scenario1: better= 6 equal= 0 worse=15 diff% median=2.645 min=-0.616 max=3.382
+  STEP=1   scenario2: better=21 equal= 0 worse= 0 diff% median=-0.421 min=-0.877 max=-0.175
+  STEP=1   scenario3: better=21 equal= 0 worse= 0 diff% median=-0.513 min=-1.021 max=-0.144
+  STEP=8   scenario1: better=19 equal= 0 worse= 2 diff% median=-0.254 min=-0.488 max=0.082
+  STEP=8   scenario2: better=21 equal= 0 worse= 0 diff% median=-0.401 min=-0.894 max=-0.192
+  STEP=8   scenario3: better=19 equal= 1 worse= 1 diff% median=-0.318 min=-0.827 max=0.051
+  STEP=32  scenario1: better= 7 equal= 0 worse=14 diff% median=0.105 min=-0.200 max=0.412
+  STEP=32  scenario2: better=21 equal= 0 worse= 0 diff% median=-0.369 min=-0.874 max=-0.172
+  STEP=32  scenario3: better= 0 equal= 0 worse=21 diff% median=0.728 min=0.306 max=1.337
+
+D3. INFEASIBLE proofs in Part B, by K and scenario (all S, all STEP)
+  K=5 scenario1: 213
+  K=5 scenario2: 45
+  K=10 scenario1: 111
+  K=10 scenario2: 9
+  K=5: (S,circuit,scenario) instances with no solution at ANY STEP: 27
+  K=10: (S,circuit,scenario) instances with no solution at ANY STEP: 18
+
+==============================================================================
+PART E  recorded (fixed-point) qos_objective vs float re-evaluation, every v2 run with a solution
+==============================================================================
+  K=5  scenario1: n= 1887  max rel diff=6.511e-06  max abs diff=8.179e-04  infeasible under float formulas=0
+  K=5  scenario2: n= 2040  max rel diff=1.170e-05  max abs diff=1.732e-03  infeasible under float formulas=108
+  K=5  scenario3: n= 2100  max rel diff=3.138e-16  max abs diff=9.095e-13  infeasible under float formulas=1
+  K=5  scenario4: n= 2100  max rel diff=5.486e-07  max abs diff=4.953e-07  infeasible under float formulas=0
+  K=5  scenario5: n= 2100  max rel diff=3.146e-05  max abs diff=8.987e-04  infeasible under float formulas=0
+  K=10 scenario1: n= 1914  max rel diff=5.463e-06  max abs diff=1.067e-03  infeasible under float formulas=0
+  K=10 scenario2: n= 2049  max rel diff=1.842e-05  max abs diff=1.732e-03  infeasible under float formulas=177
+  K=10 scenario3: n= 2100  max rel diff=3.306e-16  max abs diff=9.095e-13  infeasible under float formulas=0
+  K=10 scenario4: n= 2100  max rel diff=5.486e-07  max abs diff=4.953e-07  infeasible under float formulas=0
+  K=10 scenario5: n= 2100  max rel diff=2.245e-05  max abs diff=9.668e-04  infeasible under float formulas=0
+  ALL: n=20490  max rel diff=3.146e-05  max abs diff=1.732e-03  infeasible=286

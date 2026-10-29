@@ -1,0 +1,10 @@
+[project]
+name = "csop-shot-allocation"
+version = "1.0.0"
+description = "Artifact: QoS-aware quantum shot allocation as a constraint satisfaction optimisation problem (CSOP)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+]
