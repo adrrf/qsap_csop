@@ -58,10 +58,10 @@ def main():
     data = {K: cells(rows, K) for K in (5, 10)}
 
     plt.rcParams.update({
-        "font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+        "font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"],
         "font.size": 7, "pdf.fonttype": 42, "ps.fonttype": 42, "mathtext.fontset": "dejavusans",
     })
-    fig, grid = plt.subplots(2, 5, figsize=(7.16, 3.85), sharex=True, sharey=True)
+    fig, grid = plt.subplots(2, 5, figsize=(7.16, 3.08), sharex=True, sharey=True)
     ys = {S: i for i, S in enumerate(SHOTS)}
     for row, K in enumerate((5, 10)):
         for col, (ax, s) in enumerate(zip(grid[row], SCENARIOS)):
@@ -69,7 +69,7 @@ def main():
                 if sc != s:
                     continue
                 c = color(gap)
-                ax.scatter(S // b, ys[S], marker="s", s=22, zorder=3,
+                ax.scatter(S // b, ys[S], marker="s", s=15, zorder=3,
                            facecolor=c if proven else WHITE, edgecolor=c,
                            linewidths=0.4 if proven else 1.1)
             ax.set_xscale("log", base=2)
@@ -96,7 +96,7 @@ def main():
                 ax.set_xlabel("number of blocks $Q_i = S/b$", fontsize=6.5, color=INK_2, labelpad=2)
             if col == 0:
                 ax.set_ylabel("total shots $S$", fontsize=6.5, color=INK_2)
-        fig.text(0.006, 0.655 - 0.385 * row, f"$m$ = {K} offerings", rotation=90, ha="left",
+        fig.text(0.006, 0.6603 - 0.3726 * row, f"$m$ = {K} offerings", rotation=90, ha="left",
                  va="center", fontsize=7, fontweight="bold", color=INK)
 
     handles = [Line2D([], [], marker="s", linestyle="", markersize=4.5, markerfacecolor=c,
@@ -106,7 +106,7 @@ def main():
     fig.legend(handles=handles, loc="upper center", ncol=6, frameon=False, fontsize=6.5,
                bbox_to_anchor=(0.54, 1.0), title="mean gap", title_fontsize=6.5,
                columnspacing=1.3, handletextpad=0.3)
-    fig.subplots_adjust(left=0.085, right=0.995, top=0.85, bottom=0.1, wspace=0.08, hspace=0.16)
+    fig.subplots_adjust(left=0.085, right=0.995, top=0.8182, bottom=0.1299, wspace=0.08, hspace=0.18)
     out = HERE / "fig_block_size"
     for ext in ("pdf", "png"):
         fig.savefig(out.with_suffix(f".{ext}"), dpi=300)

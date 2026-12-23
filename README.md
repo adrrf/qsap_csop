@@ -50,10 +50,11 @@ Each run directory contains:
 
 | Paper                                                                                  | Produced by                       | Output                                 |
 | -------------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------- |
-| Table III                                                                              | `analysis/make_baseline_table.py` | `analysis/table_baselines.tex`         |
+| Table II                                                                               | `analysis/make_baseline_table.py` | `analysis/table_baselines.tex`         |
 | Fig. 1                                                                                 | `analysis/plot_allocations.py`    | `analysis/fig_allocations.pdf`         |
 | Fig. 2                                                                                 | `analysis/plot_block_size.py`     | `analysis/fig_block_size.pdf`          |
 | Shot shares and shots moved (Sec. IV-C)                                                | `analysis/compare_allocations.py` | `analysis/compare_allocations.out.txt` |
+| 12 distinct problems, statistical test, single-offering comparison (Sec. IV-B, IV-C) | `analysis/distinct_problems.py` | `analysis/distinct_problems.out.txt` |
 | Other numbers in Sec. IV (proven runs, gaps, times, search-space bins, rounding error) | `analysis/paper_stats.py`         | `analysis/paper_stats.out.txt`         |
 
 Notation: m = number of offerings (`K` in run names and scripts),

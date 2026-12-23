@@ -1,5 +1,5 @@
 """Two-column figure: mean share of shots per offering, per scenario, for
-qb-L, qb-NL and model v2 at every block size b (S=4096, K=5, 21 circuits).
+qb-L, qb-NL and model v2 at seven block sizes b (S=4096, K=5, 21 circuits).
 Right of each bar: mean % of shots that differ from qb-NL's plan (total
 variation distance, as in compare_allocations.py).
 
@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compare_allocations as C  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "fig_allocations"
-STEPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+STEPS = [1, 4, 8, 16, 32, 128, 512]
 TITLES = {"scenario1": "Scenario 1 (time/cost blend)",
           "scenario2": "Scenario 2 (maximise spend)",
           "scenario3": "Scenario 3 (minimise makespan)"}
@@ -72,11 +72,11 @@ def main():
 
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+        "font.sans-serif": ["Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"],
         "font.size": 7, "axes.linewidth": 0.5, "pdf.fonttype": 42, "ps.fonttype": 42,
         "mathtext.fontset": "dejavusans",
     })
-    fig, axes = plt.subplots(1, 3, figsize=(7.16, 2.75), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.16, 2.06), sharey=True)
     for ax, s in zip(axes, C.SCENARIOS):
         for m in methods:
             mean, moved, _ = rows[(m, s)]
@@ -102,7 +102,7 @@ def main():
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
         ax.spines["bottom"].set_color("#c3c2b7")
-        ax.set_title(TITLES[s], fontsize=7.5, fontweight="bold", color=INK, loc="left", pad=10)
+        ax.set_title(TITLES[s], fontsize=7.5, fontweight="bold", color=INK, loc="left", pad=8)
         ax.set_xlabel("mean share of shots (%)", fontsize=6.5, color=INK_2, labelpad=2)
     axes[0].set_yticks([ypos[m] for m in methods])
     axes[0].set_yticklabels([labels[m] for m in methods], color=INK)
@@ -112,7 +112,7 @@ def main():
     fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, fontsize=6.5,
                bbox_to_anchor=(0.5, 1.01), handlelength=1.0, handleheight=0.8,
                columnspacing=1.6, handletextpad=0.4)
-    fig.subplots_adjust(left=0.098, right=0.94, top=0.83, bottom=0.13, wspace=0.27)
+    fig.subplots_adjust(left=0.098, right=0.94, top=0.7913, bottom=0.1602, wspace=0.27)
     for ext in ("pdf", "png"):
         fig.savefig(OUT.with_suffix(f".{ext}"), dpi=300)
     print(f"wrote {OUT}.pdf / .png")

@@ -1,0 +1,26 @@
+== A. Distinct problems ==
+depth 2: 12 circuits (qft_10, qft_6, qft_8, realamprandom_10, realamprandom_6, realamprandom_8, twolocalrandom_10, twolocalrandom_6, twolocalrandom_8, vqe_10, vqe_6, vqe_8)
+depth 3: 3 circuits (qnn_10, qnn_6, qnn_8)
+depth 5: 3 circuits (dj_10, dj_6, dj_8)
+depth 6: 3 circuits (qaoa_10, qaoa_6, qaoa_8)
+63 instances -> 12 distinct problems
+
+== B. Ours vs qb-NL, objective value (negative = ours better) ==
+b=8  vs median qb-NL run: W/T/L 12/0/0, median -0.29%, Wilcoxon p=0.0005
+b=8  vs best   qb-NL run: W/T/L 8/1/3, median -0.05%, Wilcoxon p=0.1475
+b=16 vs median qb-NL run: W/T/L 11/0/1, median -0.17%, Wilcoxon p=0.0024
+b=16 vs best   qb-NL run: W/T/L 5/0/7, median +0.06%, Wilcoxon p=1.0000
+
+== C. Ours (b=8) vs best single offering ==
+scenario1 depth 2: 5 feasible, best fake_torino, improvement 41.8%
+scenario1 depth 3: 2 feasible, best fake_torino, improvement 44.2%
+scenario1 depth 5: no feasible single offering
+scenario1 depth 6: no feasible single offering
+scenario2 depth 2: 5 feasible, best fake_fez, improvement 1.3%
+scenario2 depth 3: 5 feasible, best fake_fez, improvement 1.3%
+scenario2 depth 5: 2 feasible, best fake_torino, improvement 25.8%
+scenario2 depth 6: 2 feasible, best fake_torino, improvement 24.4%
+scenario3 depth 2: 1 feasible, best fake_torino, improvement 59.9%
+scenario3 depth 3: 1 feasible, best fake_torino, improvement 63.2%
+scenario3 depth 5: 1 feasible, best fake_torino, improvement 66.1%
+scenario3 depth 6: 1 feasible, best fake_torino, improvement 66.8%

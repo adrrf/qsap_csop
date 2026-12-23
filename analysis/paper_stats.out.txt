@@ -3,8 +3,8 @@ PART A  head-to-head, S=4096, K=5 (fake_profiles), scenarios 1-3, 21 circuits = 
 ==============================================================================
 
 A0. Same-model check: |our float re-evaluation - qb's own 'evaluation'| per qb solution
-  qb-linear     n=54  max abs diff=0.000e+00  max rel diff=0.000e+00
-  qb-nonlinear  n=63  max abs diff=1.137e-13  max rel diff=2.079e-16
+  qb-linear     n=54  max abs diff=5.684e-14  max rel diff=1.957e-16
+  qb-nonlinear  n=63  max abs diff=0.000e+00  max rel diff=0.000e+00
   qb-linear own 'score' vs 'evaluation': n=54, n differing (>1e-6)=54, max diff=524.205
   v2 recorded (fixed-point) qos_objective vs float re-evaluation: n=630, max rel diff=4.637e-06
   our solutions that are infeasible under the float re-evaluation: 0 []
