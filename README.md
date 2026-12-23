@@ -109,3 +109,12 @@ The circuits, the five base offering profiles, and the files in
 `reference/quantum_broker/` come from the public experiments of the Quantum
 Broker (reference [4] of the paper),
 https://github.com/di-unipi-socc/TheQuantumBroker-experiments.
+
+## License
+
+This artifact is released under the GNU Affero General Public License v3.0
+(AGPL-3.0); see `LICENSE`. It includes material from the public experiments of
+the Quantum Broker, which are also licensed under AGPL-3.0: the circuits, the
+five base offering profiles, the unmodified files in
+`reference/quantum_broker/`, and parts of `src/instance.py`, adapted from their
+evaluator.

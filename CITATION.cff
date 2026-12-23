@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it as below."
+title: "Artifact: QoS-Aware Quantum Shot Allocation as a Constraint Satisfaction Optimisation Problem"
+type: software
+version: 1.0.1
+license: AGPL-3.0-only
+repository-code: "https://github.com/adrrf/qsap_csop"
+authors:
+  - family-names: Romero-Flores
+    given-names: Adrián
+    affiliation: "SCORE Lab, I3US Institute, Universidad de Sevilla"
+    orcid: "https://orcid.org/0009-0009-3755-1731"
+  - family-names: Bocci
+    given-names: Alessandro
+    affiliation: "Department of Computer Science, University of Pisa"
+    orcid: "https://orcid.org/0000-0002-7000-2103"
+  - family-names: Bisicchia
+    given-names: Giuseppe
+    affiliation: "Department of Computer Science, University of Pisa"
+    orcid: "https://orcid.org/0000-0002-1187-8391"
+  - family-names: Márquez-Chamorro
+    given-names: Alfonso E.
+    affiliation: "SCORE Lab, I3US Institute, Universidad de Sevilla"
+    orcid: "https://orcid.org/0000-0002-8243-0404"
+  - family-names: Brogi
+    given-names: Antonio
+    affiliation: "Department of Computer Science, University of Pisa"
+    orcid: "https://orcid.org/0000-0003-2048-2468"
+  - family-names: Ruiz-Cortés
+    given-names: Antonio
+    affiliation: "SCORE Lab, I3US Institute, Universidad de Sevilla"
+    orcid: "https://orcid.org/0000-0001-9827-1834"
